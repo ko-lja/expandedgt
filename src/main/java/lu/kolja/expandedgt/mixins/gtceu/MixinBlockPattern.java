@@ -167,7 +167,9 @@ public abstract class MixinBlockPattern implements IBlockPattern {
                             if (!player.isCreative()) {
                                 var inventoryCounter = new KeyCounter();
                                 for (var item : player.getInventory().items) {
-                                    inventoryCounter.add(AEItemKey.of(item), item.getCount());
+                                    if (!item.isEmpty()) {
+                                        inventoryCounter.add(AEItemKey.of(item), item.getCount());
+                                    }
                                 }
                                 key = eae$getMatchStackWithHandler(candidates, inventoryCounter, useHatches);
                                 if (key == null) {
